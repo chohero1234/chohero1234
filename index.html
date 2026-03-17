@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where Talent Meets Innovation</title>
+    <!-- 고급스러운 서체 적용 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+KR:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #a855f7; /* 이미지의 보라색 포인트 */
+            --bg-white: #ffffff;
+            --text-black: #000000;
+            --gray-sub: #71717a;
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-white);
+            color: var(--text-black);
+            line-height: 1.2;
+        }
+
+        /* 네비게이션 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 40px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(255,255,255,0.01);
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 14px;
+            border: 2px solid var(--text-black);
+            padding: 4px 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-black);
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 0.6;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover {
+            opacity: 1;
+        }
+
+        .cta-button {
+            background: var(--text-black);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+        }
+
+        .cta-button:hover {
+            background: var(--primary-purple);
+            transform: scale(1.05);
+        }
+
+        .cta-button .arrow {
+            background: var(--primary-purple);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        /* 히어로 섹션 */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 60px;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 900;
+            text-align: center;
+            letter-spacing: -0.04em;
+            max-width: 1400px;
+            line-height: 0.95;
+        }
+
+        /* 이미지 박스가 텍스트 사이에 배치되는 스타일 */
+        .inline-image-container {
+            display: inline-block;
+            position: relative;
+            width: clamp(100px, 12vw, 180px);
+            height: clamp(130px, 15vw, 220px);
+            vertical-align: middle;
+            margin: 0 1.5vw;
+            transform: translateY(-5px);
+        }
+
+        .image-accent-bg {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary-purple);
+            border-radius: 24px;
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+        .main-hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 24px;
+            background-color: #f3f4f6;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .hero-description {
+            position: absolute;
+            bottom: 15vh;
+            right: 10vw;
+            max-width: 420px;
+            text-align: left;
+            font-size: 18px;
+            color: var(--gray-sub);
+            font-weight: 400;
+            line-height: 1.5;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 1s ease-out 0.5s forwards;
+        }
+
+        /* 하단 스크롤 유도 */
+        .scroll-down {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--gray-sub);
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .scroll-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary-purple);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        /* 팀원 그리드 */
+        .team-container {
+            background-color: #f9fafb;
+            padding: 140px 60px;
+        }
+
+        .team-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .member-card {
+            background: white;
+            padding: 50px;
+            border-radius: 40px;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .member-card:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.06);
+        }
+
+        .member-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary-purple);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .member-name {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .member-bio {
+            font-size: 16px;
+            color: var(--gray-sub);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .member-link {
+            text-decoration: none;
+            color: var(--text-black);
+            font-weight: 700;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .member-link:hover {
+            color: var(--primary-purple);
+        }
+
+        /* 애니메이션 */
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 반응형 */
+        @media (max-width: 1024px) {
+            nav { padding: 30px; }
+            .nav-menu { display: none; }
+            .hero-description { position: relative; bottom: 0; right: 0; margin-top: 40px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">JOINT<br>TALENT</div>
+        <div class="nav-menu">
+            <a href="#">Solutions</a>
+            <a href="#">Case Studies</a>
+            <a href="#team">Team</a>
+            <a href="#">Insights</a>
+            <a href="#">Careers</a>
+        </div>
+        <a href="mailto:hello@team.com" class="cta-button">
+            Let's talk <div class="arrow">↗</div>
+        </a>
+    </nav>
+
+    <main class="hero">
+        <h1 class="hero-title reveal">
+            Where 
+            <div class="inline-image-container">
+                <div class="image-accent-bg"></div>
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop" alt="Leader" class="main-hero-img">
+            </div>
+            Talent<br>Meets Innovation
+        </h1>
+        
+        <p class="hero-description">
+            우리는 기술과 사람이 만나는 지점에서 새로운 가능성을 발견합니다. <br>창의적인 시각으로 문제를 정의하고, 기술로 해결책을 제안하는 혁신적인 팀입니다.
+        </p>
+
+        <a href="#team" class="scroll-down">
+            <div class="scroll-icon">↓</div>
+            Scroll for more
+        </a>
+    </main>
+
+    <section id="team" class="team-container">
+        <div class="team-grid">
+            <!-- 팀원 1 -->
+            <div class="member-card reveal">
+                <span class="member-label">Project Manager</span>
+                <h3 class="member-name">김태호</h3>
+                <p class="member-bio">팀의 비전을 설정하고 프로젝트가 올바른 방향으로 나아갈 수 있도록 조율합니다. 조화로운 소통과 명확한 목표 설정을 지향합니다.</p>
+                <a href="#" class="member-link">View Projects ↗</a>
+            </div>
+
+            <!-- 팀원 2 -->
+            <div class="member-card reveal">
+                <span class="member-label">UI/UX Designer</span>
+                <h3 class="member-name">이소연</h3>
+                <p class="member-bio">사용자의 사소한 불편함까지 찾아내어 시각적인 아름다움과 기능적 편의를 결합합니다. 직관적이고 감각적인 인터페이스를 설계합니다.</p>
+                <a href="#" class="member-link">View Portfolio ↗</a>
+            </div>
+
+            <!-- 팀원 3 -->
+            <div class="member-card reveal">
+                <span class="member-label">Tech Lead</span>
+                <h3 class="member-name">박준서</h3>
+                <p class="member-bio">최신 기술 스택을 활용하여 아이디어를 현실로 구현합니다. 안정적인 서비스 구축과 최적화된 성능 구현에 열정을 가지고 있습니다.</p>
+                <a href="#" class="member-link">Github Profile ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 60px; text-align: center; font-size: 14px; color: #a1a1aa;">
+        © 2026 Team Innovation. All rights reserved.
+    </footer>
+
+    <script>
+        // 스크롤 시 요소가 나타나는 효과
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        // 초기 로드 시 실행
+        window.onload = reveal;
+
+        // 부드러운 스크롤
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
